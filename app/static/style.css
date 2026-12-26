@@ -1,0 +1,352 @@
+
+/* =========================================================
+   ORDERINSIGHT AI — MODERN BLUE ANALYTICS
+   Global visual foundation
+   ========================================================= */
+
+/* 1. DESIGN TOKENS */
+:root {
+    --oi-primary: #2563EB;
+    --oi-primary-hover: #1D4ED8;
+    --oi-primary-light: #EFF6FF;
+
+    --oi-accent: #F59E0B;
+    --oi-background: #F8FAFC;
+    --oi-surface: #FFFFFF;
+
+    --oi-text: #1E293B;
+    --oi-text-secondary: #64748B;
+    --oi-border: #E2E8F0;
+
+    --oi-success: #16A34A;
+    --oi-warning: #D97706;
+    --oi-danger: #DC2626;
+
+    --oi-radius-sm: 8px;
+    --oi-radius-md: 12px;
+    --oi-radius-lg: 16px;
+
+    --oi-shadow-card:
+        0 1px 3px rgba(15, 23, 42, 0.06),
+        0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+/* 2. GLOBAL TYPOGRAPHY */
+html,
+body,
+[class*="css"] {
+    font-family: "Inter", sans-serif;
+}
+
+.stApp {
+    background-color: var(--oi-background);
+    color: var(--oi-text);
+}
+
+/* 3. MAIN CONTENT */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1440px;
+}
+
+/* 4. HEADINGS */
+h1,
+h2,
+h3,
+h4 {
+    color: var(--oi-text);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+}
+
+/* 5. BODY TEXT */
+p,
+label,
+.stMarkdown {
+    color: var(--oi-text);
+}
+
+/* 6. SIDEBAR */
+section[data-testid="stSidebar"] {
+    background-color: var(--oi-surface);
+    border-right: 1px solid var(--oi-border);
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: var(--oi-text);
+}
+
+/* 7. BUTTONS */
+.stButton > button {
+    border-radius: var(--oi-radius-sm);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button[kind="primary"] {
+    background-color: var(--oi-primary);
+    border-color: var(--oi-primary);
+    color: #FFFFFF;
+}
+
+.stButton > button[kind="primary"]:hover {
+    background-color: var(--oi-primary-hover);
+    border-color: var(--oi-primary-hover);
+}
+
+/* 8. INPUTS */
+.stTextInput input,
+.stNumberInput input,
+.stSelectbox [data-baseweb="select"],
+.stDateInput input,
+.stTimeInput input {
+    border-radius: var(--oi-radius-sm);
+}
+
+/* 9. METRIC CARDS */
+[data-testid="stMetric"] {
+    background-color: var(--oi-surface);
+    border: 1px solid var(--oi-border);
+    border-radius: var(--oi-radius-md);
+    padding: 1rem 1.1rem;
+    box-shadow: var(--oi-shadow-card);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--oi-text-secondary);
+    font-weight: 500;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--oi-text);
+    font-weight: 700;
+}
+
+/* 10. DATAFRAMES */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--oi-border);
+    border-radius: var(--oi-radius-md);
+    overflow: hidden;
+}
+
+/* 11. DIVIDERS */
+hr {
+    border-color: var(--oi-border);
+}
+
+/* 12. RESPONSIVE */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem 1rem 2rem;
+    }
+
+    h1 {
+        font-size: 1.65rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+}
+
+/* 13. ACCESSIBILITY */
+.stButton > button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--oi-primary);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   ORDERINSIGHT AI — DASHBOARD COMPONENTS
+   ========================================================= */
+
+/* HERO SECTION */
+.oi-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 2.5rem 2.25rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(120deg, #1D4ED8, #2563EB 65%, #3B82F6);
+    border-radius: 18px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.16);
+}
+
+.oi-hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    right: -65px;
+    top: -110px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255, 255, 255, 0.04),
+        0 0 0 55px rgba(255, 255, 255, 0.03);
+}
+
+.oi-hero .oi-hero-label {
+    margin-bottom: 0.8rem;
+    color: #DBEAFE;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+}
+
+.oi-hero h1 {
+    margin: 0;
+    color: #FFFFFF;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.oi-hero p {
+    margin: 0.5rem 0 0;
+    color: #EFF6FF;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.oi-hero .oi-hero-description {
+    max-width: 650px;
+    margin-top: 1.2rem;
+    color: #DBEAFE;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* SECTION HEADINGS */
+.oi-section-heading {
+    margin: 2rem 0 1rem;
+}
+
+.oi-eyebrow {
+    margin-bottom: 0.35rem;
+    color: var(--oi-primary);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+}
+
+.oi-section-heading h2 {
+    margin: 0;
+    color: var(--oi-text);
+    font-size: 1.5rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
+}
+
+.oi-section-heading p {
+    margin: 0.4rem 0 0;
+    color: var(--oi-text-secondary);
+    font-size: 0.85rem;
+}
+
+/* PANEL TITLE */
+.oi-panel-title {
+    margin-bottom: 1rem;
+    color: var(--oi-text);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* MODEL HEADINGS */
+.oi-model-heading {
+    min-height: 85px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 0.8rem;
+    background: #FFFFFF;
+    border: 1px solid var(--oi-border);
+    border-radius: var(--oi-radius-md);
+}
+
+.oi-model-heading h3 {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.oi-model-heading span {
+    display: inline-block;
+    margin-top: 0.45rem;
+    color: var(--oi-text-secondary);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+}
+
+.oi-model-primary {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+}
+
+.oi-model-primary span {
+    color: var(--oi-primary);
+}
+
+/* PROJECT INFORMATION */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border-color: var(--oi-border);
+    border-radius: var(--oi-radius-md);
+}
+
+/* FOOTER */
+.oi-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+    padding: 1.25rem 0 0.5rem;
+    border-top: 1px solid var(--oi-border);
+    color: var(--oi-text-secondary);
+    font-size: 0.75rem;
+}
+
+.oi-footer strong {
+    color: var(--oi-text);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .oi-hero {
+        padding: 1.75rem 1.25rem;
+        border-radius: 14px;
+    }
+
+    .oi-hero h1 {
+        font-size: 1.85rem;
+    }
+
+    .oi-section-heading h2 {
+        font-size: 1.25rem;
+    }
+
+    .oi-model-heading {
+        min-height: auto;
+    }
+
+    .oi-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+

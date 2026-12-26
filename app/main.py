@@ -1,11 +1,14 @@
 
 import streamlit as st
+from pathlib import Path
+import pandas as pd
+
 from app.views.model_comparison import render_model_comparison
 from app.views.delivery_prediction import render_delivery_prediction
 
 
 # ============================================================
-# 1. KONFIGURASI HALAMAN
+# 1. PAGE CONFIGURATION
 # ============================================================
 
 st.set_page_config(
@@ -17,61 +20,106 @@ st.set_page_config(
 
 
 # ============================================================
-# 2. IDENTITAS APLIKASI
+# 2. LOAD GLOBAL CSS
+# ============================================================
+
+CSS_PATH = Path(__file__).parent / "static" / "style.css"
+
+with open(CSS_PATH, "r", encoding="utf-8") as css_file:
+    custom_css = css_file.read()
+
+st.markdown(
+    f"<style>{custom_css}</style>",
+    unsafe_allow_html=True
+)
+
+
+# ============================================================
+# 3. APPLICATION IDENTITY
 # ============================================================
 
 APP_NAME = "OrderInsight AI"
-APP_DESCRIPTION = "Intelligent E-Commerce Delivery Delay Prediction System"
-
-
-# ============================================================
-# 3. NAVIGASI
-# ============================================================
-
-st.sidebar.title("📦 OrderInsight AI")
-st.sidebar.caption("Delivery Delay Prediction System")
-st.sidebar.divider()
-
-selected_page = st.sidebar.radio(
-    "NAVIGATION",
-    [
-        "Dashboard",
-        "Delivery Prediction",
-        "Model Comparison",
-        "About Project"
-    ]
+APP_DESCRIPTION = (
+    "Intelligent E-Commerce Delivery Delay Prediction System"
 )
 
-st.sidebar.divider()
-st.sidebar.caption("Machine Learning Final Project")
-st.sidebar.caption("Olist Brazilian E-Commerce Dataset")
-
-
 
 # ============================================================
-# 4. DASHBOARD
+# 4. SIDEBAR NAVIGATION
 # ============================================================
 
-if selected_page == "Dashboard":
+with st.sidebar:
 
-    st.title("📊 OrderInsight AI Dashboard")
+    st.title("📦 OrderInsight AI")
 
-    st.markdown(
-        """
-        Selamat datang di **OrderInsight AI**.
+    st.caption("Delivery Delay Prediction System")
 
-        Sistem prediksi potensi keterlambatan pengiriman pesanan
-        menggunakan Machine Learning pada dataset e-commerce Olist.
-        """
+    st.divider()
+
+    selected_page = st.radio(
+        "NAVIGATION",
+        [
+            "Dashboard",
+            "Delivery Prediction",
+            "Model Comparison",
+            "About Project"
+        ],
+        label_visibility="visible"
     )
 
     st.divider()
 
+    st.caption("Machine Learning Final Project")
+    st.caption("Olist Brazilian E-Commerce Dataset")
+
+
+# ============================================================
+# 5. DASHBOARD
+# ============================================================
+
+if selected_page == "Dashboard":
+
     # --------------------------------------------------------
-    # A. RINGKASAN DATASET
+    # A. HERO SECTION
     # --------------------------------------------------------
 
-    st.subheader("📦 Dataset Overview")
+    st.markdown(
+        """
+        <div class="oi-hero">
+            <div class="oi-hero-label">
+                MACHINE LEARNING ANALYTICS
+            </div>
+            <h1>OrderInsight AI</h1>
+            <p>
+                Intelligent E-Commerce Delivery Delay Prediction System
+            </p>
+            <div class="oi-hero-description">
+                Analisis dan prediksi potensi keterlambatan pengiriman
+                pesanan menggunakan Machine Learning pada dataset Olist.
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.write("")
+
+    # --------------------------------------------------------
+    # B. DATASET OVERVIEW
+    # --------------------------------------------------------
+
+    st.markdown(
+        """
+        <div class="oi-section-heading">
+            <div>
+                <div class="oi-eyebrow">DATASET SUMMARY</div>
+                <h2>Dataset Overview</h2>
+                <p>Ringkasan data pesanan yang digunakan dalam penelitian.</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     col1, col2, col3, col4 = st.columns(4)
 
@@ -104,19 +152,28 @@ if selected_page == "Dashboard":
         "Jumlah pesanan berdasarkan hasil preprocessing."
     )
 
-    st.divider()
+    st.write("")
 
     # --------------------------------------------------------
-    # B. DISTRIBUSI TARGET
+    # C. DELIVERY STATUS DISTRIBUTION
     # --------------------------------------------------------
 
-    st.subheader("📈 Delivery Status Distribution")
+    st.markdown(
+        """
+        <div class="oi-section-heading">
+            <div>
+                <div class="oi-eyebrow">TARGET ANALYSIS</div>
+                <h2>Delivery Status Distribution</h2>
+                <p>Distribusi kelas berdasarkan status pengiriman pesanan.</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     col_chart, col_info = st.columns([1.5, 1])
 
     with col_chart:
-
-        import pandas as pd
 
         distribution_data = pd.DataFrame(
             {
@@ -132,7 +189,10 @@ if selected_page == "Dashboard":
 
     with col_info:
 
-        st.markdown("#### Distribusi Kelas")
+        st.markdown(
+            '<div class="oi-panel-title">Distribusi Kelas</div>',
+            unsafe_allow_html=True
+        )
 
         st.write("**On-time**")
         st.progress(0.9189)
@@ -148,20 +208,38 @@ if selected_page == "Dashboard":
             "mengandalkan Accuracy."
         )
 
-    st.divider()
+    st.write("")
 
     # --------------------------------------------------------
-    # C. MODEL PERFORMANCE
+    # D. MODEL PERFORMANCE
     # --------------------------------------------------------
 
-    st.subheader("🤖 Model Performance Overview")
+    st.markdown(
+        """
+        <div class="oi-section-heading">
+            <div>
+                <div class="oi-eyebrow">MODEL EVALUATION</div>
+                <h2>Model Performance Overview</h2>
+                <p>Perbandingan performa kedua model pada data pengujian.</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     col_mlp, col_tabnet = st.columns(2)
 
     with col_mlp:
 
-        st.markdown("### Multilayer Perceptron")
-        st.caption("Model alternatif")
+        st.markdown(
+            """
+            <div class="oi-model-heading">
+                <h3>Multilayer Perceptron</h3>
+                <span>MODEL ALTERNATIF</span>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
         st.metric(
             label="F1-score",
@@ -180,9 +258,15 @@ if selected_page == "Dashboard":
 
     with col_tabnet:
 
-        st.markdown("### TabNet")
-
-        st.success("MODEL UTAMA")
+        st.markdown(
+            """
+            <div class="oi-model-heading oi-model-primary">
+                <h3>TabNet</h3>
+                <span>MODEL UTAMA</span>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
 
         st.metric(
             label="F1-score",
@@ -199,65 +283,94 @@ if selected_page == "Dashboard":
             value="0.7069"
         )
 
-    st.divider()
+    st.write("")
 
     # --------------------------------------------------------
-    # D. PROJECT INFORMATION
+    # E. PROJECT INFORMATION
     # --------------------------------------------------------
 
-    st.subheader("ℹ️ Project Information")
+    st.markdown(
+        """
+        <div class="oi-section-heading">
+            <div>
+                <div class="oi-eyebrow">PROJECT DETAILS</div>
+                <h2>Project Information</h2>
+                <p>Informasi umum mengenai penelitian dan sistem.</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
     col_project, col_model = st.columns(2)
 
     with col_project:
 
-        st.markdown(
-            """
-            **Project:** OrderInsight AI
+        with st.container(border=True):
 
-            **Dataset:** Olist Brazilian E-Commerce
+            st.markdown("**PROJECT OVERVIEW**")
 
-            **Total Records:** 96,450 valid orders
+            st.markdown(
+                """
+                **Project:** OrderInsight AI
 
-            **Task:** Binary Classification
+                **Dataset:** Olist Brazilian E-Commerce
 
-            **Target:** Delivery Delay Prediction
-            """
-        )
+                **Total Records:** 96,450 valid orders
+
+                **Task:** Binary Classification
+
+                **Target:** Delivery Delay Prediction
+                """
+            )
 
     with col_model:
 
-        st.markdown(
-            """
-            **Main Model:** TabNet
+        with st.container(border=True):
 
-            **Alternative Model:** MLP
+            st.markdown("**MODEL INFORMATION**")
 
-            **Main Evaluation Metric:** F1-score
+            st.markdown(
+                """
+                **Main Model:** TabNet
 
-            **Prediction Classes:**
-            - 0 — On-time
-            - 1 — Late
-            """
-        )
+                **Alternative Model:** MLP
 
-    st.divider()
+                **Main Evaluation Metric:** F1-score
 
-    st.caption(
-        "OrderInsight AI | Machine Learning Final Project"
+                **Prediction Classes:**
+                - 0 — On-time
+                - 1 — Late
+                """
+            )
+
+    # --------------------------------------------------------
+    # F. FOOTER
+    # --------------------------------------------------------
+
+    st.markdown(
+        """
+        <div class="oi-footer">
+            <strong>OrderInsight AI</strong>
+            <span>Machine Learning Final Project</span>
+            <span>Olist Brazilian E-Commerce Dataset</span>
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
 
 # ============================================================
-# 5. DELIVERY PREDICTION
+# 6. DELIVERY PREDICTION
 # ============================================================
 
 elif selected_page == "Delivery Prediction":
 
     render_delivery_prediction()
 
+
 # ============================================================
-# 6. MODEL COMPARISON
+# 7. MODEL COMPARISON
 # ============================================================
 
 elif selected_page == "Model Comparison":
@@ -266,7 +379,7 @@ elif selected_page == "Model Comparison":
 
 
 # ============================================================
-# 7. ABOUT PROJECT
+# 8. ABOUT PROJECT
 # ============================================================
 
 elif selected_page == "About Project":
@@ -274,6 +387,7 @@ elif selected_page == "About Project":
     st.title("ℹ️ About OrderInsight AI")
 
     st.subheader(APP_NAME)
+
     st.write(APP_DESCRIPTION)
 
     st.markdown(
