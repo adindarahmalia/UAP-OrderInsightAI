@@ -1,0 +1,46 @@
+{
+    "experiment": "Threshold Optimization",
+    "selection_data": "Validation set only",
+    "threshold_range": [
+        0.05,
+        0.95
+    ],
+    "threshold_step": 0.01,
+    "tie_breaking": [
+        "Highest validation F1",
+        "Highest validation precision",
+        "Closest threshold to 0.50"
+    ],
+    "results": [
+        {
+            "model": "MLP",
+            "best_validation_threshold": 0.68,
+            "best_validation_precision": 0.263715710723192,
+            "best_validation_recall": 0.36030664395229983,
+            "best_validation_f1": 0.3045356371490281,
+            "test_metrics": {
+                "accuracy": 0.8657634616713901,
+                "precision": 0.247537754432042,
+                "recall": 0.3213981244671782,
+                "f1": 0.27967359050445106,
+                "roc_auc": 0.7357557736499143,
+                "threshold": 0.68
+            }
+        },
+        {
+            "model": "TabNet",
+            "best_validation_threshold": 0.62,
+            "best_validation_precision": 0.19673436877737954,
+            "best_validation_recall": 0.42078364565587734,
+            "best_validation_f1": 0.26811397557666217,
+            "test_metrics": {
+                "accuracy": 0.8184834450819105,
+                "precision": 0.21044240733359904,
+                "recall": 0.45012787723785164,
+                "f1": 0.28680065181966324,
+                "roc_auc": 0.7069101611903453,
+                "threshold": 0.62
+            }
+        }
+    ]
+}

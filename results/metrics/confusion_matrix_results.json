@@ -1,0 +1,22 @@
+{
+    "evaluation_data": "Test set",
+    "threshold_source": "Previously optimized on validation set",
+    "results": [
+        {
+            "model": "MLP",
+            "threshold": 0.68,
+            "true_negative": 12148,
+            "false_positive": 1146,
+            "false_negative": 796,
+            "true_positive": 377
+        },
+        {
+            "model": "TabNet",
+            "threshold": 0.62,
+            "true_negative": 11313,
+            "false_positive": 1981,
+            "false_negative": 645,
+            "true_positive": 528
+        }
+    ]
+}

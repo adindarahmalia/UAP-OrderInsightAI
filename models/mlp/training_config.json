@@ -1,0 +1,22 @@
+{
+    "model": "MLP",
+    "input_dim": 62,
+    "hidden_layers": [
+        128,
+        64
+    ],
+    "activation": "ReLU",
+    "dropout": 0.3,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "batch_size": 256,
+    "max_epochs": 50,
+    "patience": 10,
+    "threshold": 0.5,
+    "pos_weight": 11.329254930606282,
+    "random_state": 42,
+    "best_epoch": 26,
+    "best_validation_f1": 0.278098788443616,
+    "best_validation_loss": 1.111135825980326,
+    "training_time_seconds": 106.27124691009521
+}
