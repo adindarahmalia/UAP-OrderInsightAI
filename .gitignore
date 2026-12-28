@@ -28,3 +28,13 @@ Thumbs.db
 
 # Processed dataset
 data/processed/*
+
+# Test cache
+.pytest_cache/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Coverage reports
+.coverage
+htmlcov/
