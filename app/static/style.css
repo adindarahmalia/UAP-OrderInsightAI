@@ -350,3 +350,403 @@ input:focus-visible {
     }
 }
 
+
+/* =====================================================
+   DELIVERY PREDICTION — UI REDESIGN
+   ===================================================== */
+
+/* Hero section */
+.oi-prediction-hero {
+    background: linear-gradient(120deg, #1D4ED8, #2563EB);
+    color: #FFFFFF;
+    padding: 28px 32px;
+    border-radius: 16px;
+    margin: 8px 0 24px 0;
+}
+
+.oi-prediction-hero h1 {
+    color: #FFFFFF !important;
+    font-size: 2rem !important;
+    font-weight: 750 !important;
+    margin: 0 0 8px 0 !important;
+}
+
+.oi-prediction-hero p {
+    color: #DBEAFE !important;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Section heading */
+.oi-prediction-section {
+    color: #1E293B;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 20px 0 12px 0;
+}
+
+/* Small supporting text */
+.oi-prediction-caption {
+    color: #64748B;
+    font-size: 0.85rem;
+}
+
+/* Item heading */
+.oi-item-heading {
+    color: #1D4ED8;
+    font-size: 1rem;
+    font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #E2E8F0;
+    margin-bottom: 14px;
+}
+
+/* Prediction result */
+.oi-result-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 8px 0;
+}
+
+.oi-result-success {
+    border-top: 4px solid #16A34A;
+}
+
+.oi-result-danger {
+    border-top: 4px solid #DC2626;
+}
+
+.oi-result-label {
+    color: #64748B;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.oi-result-value {
+    color: #2563EB;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .oi-prediction-hero {
+        padding: 22px 20px;
+    }
+
+    .oi-prediction-hero h1 {
+        font-size: 1.55rem !important;
+    }
+
+    .oi-result-card {
+        padding: 14px;
+    }
+}
+
+
+/* =====================================================
+   SIDEBAR — MODERN NAVY BLUE
+   ===================================================== */
+
+section[data-testid="stSidebar"] {
+    background: #0F172A !important;
+    border-right: 1px solid #1E293B;
+}
+
+section[data-testid="stSidebar"] > div {
+    background: #0F172A !important;
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 2rem;
+}
+
+/* Seluruh teks sidebar */
+section[data-testid="stSidebar"] p,
+section[data-testid="stSidebar"] label,
+section[data-testid="stSidebar"] .stMarkdown,
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #CBD5E1;
+}
+
+/* Nama aplikasi */
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #FFFFFF !important;
+}
+
+/* Ukuran teks navigasi */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    padding: 9px 10px !important;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+/* Warna indikator pilihan */
+section[data-testid="stSidebar"] [data-testid="stRadio"] input {
+    accent-color: #3B82F6;
+}
+
+/* Hover menu */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #1E293B;
+}
+
+/* Caption dan informasi tambahan */
+section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] {
+    color: #94A3B8 !important;
+    font-size: 0.82rem !important;
+}
+
+/* Garis pemisah */
+section[data-testid="stSidebar"] hr {
+    border-color: #334155 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+        font-size: 0.95rem !important;
+    }
+}
+
+
+/* =====================================================
+   SIDEBAR BRAND IDENTITY
+   ===================================================== */
+
+.oi-sidebar-brand {
+    padding: 12px 4px 22px 4px;
+}
+
+.oi-sidebar-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2563EB;
+    border-radius: 13px;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.oi-sidebar-title {
+    color: #FFFFFF;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 5px;
+}
+
+.oi-sidebar-description {
+    color: #94A3B8;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+.oi-sidebar-label {
+    color: #94A3B8;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin: 22px 0 12px 5px;
+}
+
+.oi-sidebar-divider {
+    height: 1px;
+    background: #334155;
+    margin: 12px 0 20px 0;
+}
+
+.oi-sidebar-project {
+    padding: 8px 4px;
+}
+
+.oi-sidebar-project-icon {
+    color: #FFFFFF;
+    background: #1D4ED8;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.oi-sidebar-project-title {
+    color: #E2E8F0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.oi-sidebar-project-description {
+    color: #94A3B8;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-top: 7px;
+}
+
+/* Navigation typography */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    font-size: 1.05rem !important;
+    font-weight: 600 !important;
+    min-height: 42px;
+}
+
+
+/* =====================================================
+   SIDEBAR NAVIGATION — FINAL POLISH
+   ===================================================== */
+
+/* Perbesar tulisan menu */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    font-size: 1.12rem !important;
+    font-weight: 650 !important;
+    padding: 12px 10px !important;
+    min-height: 48px;
+    border-radius: 9px;
+    transition: background 0.2s ease;
+}
+
+/* Pastikan teks di dalam label ikut membesar */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label p {
+    font-size: 1.12rem !important;
+    font-weight: 650 !important;
+    color: #E2E8F0 !important;
+}
+
+/* Hover menu */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #1E293B !important;
+}
+
+/* Menu yang sedang aktif */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
+    background: #1D4ED8 !important;
+}
+
+/* Warna teks menu aktif */
+section[data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) p {
+    color: #FFFFFF !important;
+}
+
+/* Warna indikator radio */
+section[data-testid="stSidebar"] [data-testid="stRadio"] input {
+    accent-color: #FFFFFF !important;
+}
+
+
+/* =====================================================
+   PREDICTION FORM — CARD STYLE
+   ===================================================== */
+
+/* Border dan sudut kartu formulir */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 14px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+/* Judul setiap bagian */
+.oi-prediction-section {
+    color: #1E293B;
+    font-size: 1.2rem;
+    font-weight: 750;
+    margin: 22px 0 12px 0;
+}
+
+/* Judul kelompok input */
+.oi-prediction-section + div [data-testid="stMarkdownContainer"] p {
+    color: #1E40AF;
+    font-weight: 700;
+}
+
+/* Label input */
+.stDateInput label,
+.stTimeInput label {
+    color: #475569 !important;
+    font-weight: 600 !important;
+    font-size: 0.88rem !important;
+}
+
+
+/* =====================================================
+   ORDER ITEM CARD — HEADING
+   ===================================================== */
+
+.oi-item-heading {
+    color: #1E40AF !important;
+    font-size: 1.35rem !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.oi-item-heading::first-letter {
+    font-size: 1.3rem;
+}
+
+
+/* =====================================================
+   PRIMARY PREDICTION BUTTON
+   ===================================================== */
+
+div[data-testid="stButton"] > button[kind="primary"] {
+    min-height: 52px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8) !important;
+    border: none !important;
+    color: #FFFFFF !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.2px;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.20);
+    transition: all 0.2s ease;
+}
+
+div[data-testid="stButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #1D4ED8, #1E40AF) !important;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+    transform: translateY(-1px);
+}
+
+div[data-testid="stButton"] > button[kind="primary"]:focus-visible {
+    outline: 3px solid #93C5FD !important;
+    outline-offset: 3px;
+}
+
+
+/* =====================================================
+   PREDICTION RESULT CARD
+   ===================================================== */
+
+.oi-result-probability {
+    color: #1E293B;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -1px;
+    margin: 4px 0 14px;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 14px !important;
+}
+
+
+
+
+

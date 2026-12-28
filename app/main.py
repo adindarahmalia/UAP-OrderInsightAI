@@ -48,13 +48,33 @@ APP_DESCRIPTION = (
 # 4. SIDEBAR NAVIGATION
 # ============================================================
 
+
 with st.sidebar:
 
-    st.title("📦 OrderInsight AI")
+    # BRAND IDENTITY
+    st.markdown(
+        """
+        <div class="oi-sidebar-brand">
+            <div class="oi-sidebar-logo">📦</div>
+            <div class="oi-sidebar-title">OrderInsight AI</div>
+            <div class="oi-sidebar-description">
+                Delivery Intelligence System
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-    st.caption("Delivery Delay Prediction System")
+    st.markdown(
+        '<div class="oi-sidebar-divider"></div>',
+        unsafe_allow_html=True
+    )
 
-    st.divider()
+    # NAVIGATION
+    st.markdown(
+        '<div class="oi-sidebar-label">MAIN MENU</div>',
+        unsafe_allow_html=True
+    )
 
     selected_page = st.radio(
         "NAVIGATION",
@@ -64,13 +84,29 @@ with st.sidebar:
             "Model Comparison",
             "About Project"
         ],
-        label_visibility="visible"
+        label_visibility="collapsed"
     )
 
-    st.divider()
+    st.markdown(
+        '<div class="oi-sidebar-divider"></div>',
+        unsafe_allow_html=True
+    )
 
-    st.caption("Machine Learning Final Project")
-    st.caption("Olist Brazilian E-Commerce Dataset")
+    # PROJECT INFORMATION
+    st.markdown(
+        """
+        <div class="oi-sidebar-project">
+            <div class="oi-sidebar-project-icon">▤</div>
+            <div class="oi-sidebar-project-title">
+                Machine Learning Final Project
+            </div>
+            <div class="oi-sidebar-project-description">
+                Olist Brazilian E-Commerce Dataset
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
 
 # ============================================================

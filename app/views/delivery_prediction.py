@@ -27,76 +27,114 @@ def get_mlp_model():
 def get_tabnet_model():
     return load_tabnet()
 
+
 def render_delivery_prediction():
     products, sellers, product_seller = get_reference_data()
-    st.subheader("Status Model")
 
-    try:
-        mlp_model, mlp_preprocessor, mlp_device = get_mlp_model()
-        st.success(f"MLP berhasil dimuat. Device: {mlp_device}")
-    except Exception as error:
-        st.error(f"Gagal memuat MLP: {error}")
+    # ==================================================
+    # STATUS MODEL
+    # ==================================================
 
-    try:
-        tabnet_model, tabnet_preprocessor = get_tabnet_model()
-        st.success("TabNet berhasil dimuat.")
-    except Exception as error:
-        st.error(f"Gagal memuat TabNet: {error}")
+    with st.container(border=True):
+        st.markdown("**Status Model Prediksi**")
 
-    st.caption(
-        f"Referensi tersedia: {len(products):,} produk, "
-        f"{len(sellers):,} seller, "
-        f"{len(product_seller):,} kombinasi produk-seller."
-    )
+        status_col1, status_col2 = st.columns(2)
 
-    st.title("📦 Delivery Prediction")
+        mlp_model = None
+        mlp_preprocessor = None
+        mlp_device = None
+
+        tabnet_model = None
+        tabnet_preprocessor = None
+
+        with status_col1:
+            try:
+                mlp_model, mlp_preprocessor, mlp_device = get_mlp_model()
+                st.success(f"MLP Aktif · {mlp_device}")
+            except Exception as error:
+                st.error(f"MLP gagal dimuat: {error}")
+
+        with status_col2:
+            try:
+                tabnet_model, tabnet_preprocessor = get_tabnet_model()
+                st.success("TabNet Aktif")
+            except Exception as error:
+                st.error(f"TabNet gagal dimuat: {error}")
+
+        st.caption(
+            f"Referensi dataset: {len(products):,} produk · "
+            f"{len(sellers):,} seller · "
+            f"{len(product_seller):,} kombinasi produk-seller"
+        )
+
+    # ==================================================
+    # HEADER DELIVERY PREDICTION
+    # ==================================================
 
     st.markdown(
         """
-        Masukkan informasi pesanan untuk memperkirakan
-        potensi keterlambatan pengiriman.
-        """
+        <div class="oi-prediction-hero">
+            <h1>Delivery Prediction</h1>
+            <p>
+                Analisis potensi keterlambatan pengiriman
+                berdasarkan informasi pesanan e-commerce.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.caption(
+        "Lengkapi informasi pesanan di bawah ini "
+        "untuk menjalankan prediksi menggunakan model Machine Learning."
     )
 
     st.divider()
+
+
 
     # ==================================================
     # 1. INFORMASI WAKTU PESANAN
     # ==================================================
 
-    st.subheader("1. Informasi Waktu Pesanan")
+    st.markdown(
+        '<div class="oi-prediction-section">1. Informasi Waktu Pesanan</div>',
+        unsafe_allow_html=True,
+    )
 
-    col1, col2 = st.columns(2)
+    with st.container(border=True):
 
-    with col1:
-        st.markdown("**Waktu Pembelian**")
+        col1, col2 = st.columns(2, gap="large")
 
-        purchase_date = st.date_input(
-            "Tanggal pembelian",
-            value=date(2017, 1, 1),
-            key="purchase_date",
-        )
+        with col1:
+            st.markdown("**Waktu Pembelian**")
 
-        purchase_time = st.time_input(
-            "Jam pembelian",
-            value=time(10, 0),
-            key="purchase_time",
-        )
+            purchase_date = st.date_input(
+                "Tanggal pembelian",
+                value=date(2017, 1, 1),
+                key="purchase_date",
+            )
 
-    with col2:
-        st.markdown("**Waktu Persetujuan**")
+            purchase_time = st.time_input(
+                "Jam pembelian",
+                value=time(10, 0),
+                key="purchase_time",
+            )
 
-        approval_date = st.date_input(
-            "Tanggal persetujuan",
-            value=date(2017, 1, 1),
-            key="approval_date",
-        )
+        with col2:
+            st.markdown("**Waktu Persetujuan**")
 
-        approval_time = st.time_input(
-            "Jam persetujuan",
-            value=time(10, 30),
-            key="approval_time",
-        )
+            approval_date = st.date_input(
+                "Tanggal persetujuan",
+                value=date(2017, 1, 1),
+                key="approval_date",
+            )
+
+            approval_time = st.time_input(
+                "Jam persetujuan",
+                value=time(10, 30),
+                key="approval_time",
+            )
 
     purchase_datetime = datetime.combine(
         purchase_date,
@@ -108,32 +146,39 @@ def render_delivery_prediction():
         approval_time,
     )
 
-    st.divider()
+    st.write("")
 
-        # ==================================================
+
+    
+    # ==================================================
     # 2. INFORMASI PELANGGAN
     # ==================================================
 
-    st.subheader("2. Informasi Pelanggan")
+    st.markdown(
+        '<div class="oi-prediction-section">2. Informasi Pelanggan</div>',
+        unsafe_allow_html=True,
+    )
 
     customer_states = load_customer_states()
 
-    customer_state = st.selectbox(
-        "Pilih state pelanggan",
-        options=customer_states,
-        index=None,
-        placeholder="Pilih kode state pelanggan...",
-        key="customer_state",
-    )
+    with st.container(border=True):
 
-    st.caption(
-        "Pilihan state diambil dari 27 kode wilayah "
-        "yang tersedia pada dataset Olist."
-    )
+        st.markdown("**Wilayah Pelanggan**")
 
+        customer_state = st.selectbox(
+            "Pilih state pelanggan",
+            options=customer_states,
+            index=None,
+            placeholder="Pilih kode state pelanggan...",
+            key="customer_state",
+        )
 
-    st.divider()
+        st.caption(
+            "Pilihan state diambil dari 27 kode wilayah "
+            "yang tersedia pada dataset Olist."
+        )
 
+    st.write("")
 
     # ==================================================
     # 3. INFORMASI BARANG PESANAN
@@ -156,16 +201,21 @@ def render_delivery_prediction():
 
         item_number = i + 1
 
-        st.markdown(f"#### Item {item_number}")
+        with st.container(border=True):
 
-        product_key = f"product_{item_number}"
-        seller_key = f"seller_{item_number}"
+            st.markdown(
+                f'<div class="oi-item-heading">📦 Item {item_number}</div>',
+                unsafe_allow_html=True,
+            )
 
-        selected_product = st.selectbox(
-            "Pilih produk",
-            options=product_options,
-            key=product_key,
-        )
+            product_key = f"product_{item_number}"
+            seller_key = f"seller_{item_number}"
+
+            selected_product = st.selectbox(
+                "Pilih produk",
+                options=product_options,
+                key=product_key,
+            )
 
         # Seller hanya berasal dari kombinasi produk terpilih.
         available_sellers = (
@@ -292,32 +342,56 @@ def render_delivery_prediction():
             st.rerun()
 
     
+    
     # ==================================================
     # 4. RINGKASAN AGREGASI BARANG PESANAN
     # ==================================================
 
-    st.subheader("4. Ringkasan Barang Pesanan")
+    st.markdown(
+        '<div class="oi-prediction-section">4. Ringkasan Barang Pesanan</div>',
+        unsafe_allow_html=True,
+    )
 
     aggregated_features = build_order_item_features(order_items)
 
-    st.write("Hasil penggabungan seluruh barang:")
+    st.caption("Ringkasan hasil penggabungan seluruh barang pesanan.")
 
-    col1, col2, col3 = st.columns(3)
+    summary_col1, summary_col2, summary_col3 = st.columns(3)
 
-    with col1:
-        st.metric("Jumlah Item", aggregated_features["item_count"])
-        st.metric("Total Harga", f"R$ {aggregated_features['total_price']:,.2f}")
+    with summary_col1:
+        st.metric(
+            "Jumlah Item",
+            aggregated_features["item_count"],
+        )
+        st.metric(
+            "Total Harga",
+            f"R$ {aggregated_features['total_price']:,.2f}",
+        )
 
-    with col2:
-        st.metric("Total Ongkos Kirim", f"R$ {aggregated_features['total_freight']:,.2f}")
-        st.metric("Jumlah Produk Unik", aggregated_features["unique_product_count"])
+    with summary_col2:
+        st.metric(
+            "Total Ongkos Kirim",
+            f"R$ {aggregated_features['total_freight']:,.2f}",
+        )
+        st.metric(
+            "Jumlah Produk Unik",
+            aggregated_features["unique_product_count"],
+        )
 
-    with col3:
-        st.metric("Jumlah Seller Unik", aggregated_features["unique_seller_count"])
-        st.metric("Jumlah State Seller", aggregated_features["seller_state_count"])
+    with summary_col3:
+        st.metric(
+            "Jumlah Seller Unik",
+            aggregated_features["unique_seller_count"],
+        )
+        st.metric(
+            "Jumlah State Seller",
+            aggregated_features["seller_state_count"],
+        )
 
     with st.expander("Lihat seluruh hasil agregasi"):
         st.json(aggregated_features)
+
+    st.write("")
 
 
     # ==================================================
@@ -369,9 +443,17 @@ def render_delivery_prediction():
         # 5. PENGGABUNGAN 15 FITUR MODEL
         # ==================================================
 
-        st.divider()
-        st.subheader("5. Data Fitur untuk Model")
+        st.markdown(
+            '<div class="oi-prediction-section">5. Data Fitur untuk Model</div>',
+            unsafe_allow_html=True,
+        )
 
+        st.caption(
+            "Berikut merupakan 15 fitur yang disiapkan sebagai input "
+            "untuk proses prediksi keterlambatan pengiriman."
+        )
+
+       
         if customer_state is None:
             st.warning(
                 "Silakan pilih state pelanggan terlebih dahulu."
@@ -419,44 +501,61 @@ def render_delivery_prediction():
                 columns=feature_order,
             )
 
-            st.success(
-                f"Berhasil membentuk {len(feature_order)} fitur pesanan."
-            )
+            with st.container(border=True):
 
-           
-            with st.expander("Lihat 15 fitur yang akan dikirim ke model"):
-                st.dataframe(input_df, use_container_width=True)
-
-            st.divider()
-            st.subheader("6. Pilihan Model Prediksi")
-
-            selected_model = st.radio(
-                "Pilih model yang ingin digunakan:",
-                options=[
-                    "TabNet",
-                    "MLP",
-                    "Bandingkan Kedua Model",
-                ],
-                index=0,
-                key="selected_model",
-            )
-
-            if selected_model == "TabNet":
-                st.caption(
-                    "TabNet digunakan sebagai model utama."
+                st.success(
+                    f"Berhasil membentuk {len(feature_order)} fitur pesanan."
                 )
-            elif selected_model == "MLP":
-                st.caption(
-                    "MLP digunakan sebagai model alternatif."
-                )
-            else:
-                st.caption(
-                    "Kedua model akan memprediksi pesanan "
-                    "yang sama untuk dibandingkan."
+
+                st.markdown("**Preview Data Input Model**")
+
+                st.dataframe(
+                    input_df,
+                    use_container_width=True,
+                    hide_index=True,
                 )
 
             
+            st.markdown(
+                '<div class="oi-prediction-section">6. Pilihan Model Prediksi</div>',
+                unsafe_allow_html=True,
+            )
+
+            with st.container(border=True):
+
+                st.markdown("**Tentukan model yang akan digunakan**")
+
+                selected_model = st.radio(
+                    "Pilih model prediksi:",
+                    options=[
+                        "TabNet",
+                        "MLP",
+                        "Bandingkan Kedua Model",
+                    ],
+                    index=0,
+                    key="selected_model",
+                )
+
+                if selected_model == "TabNet":
+                    st.info(
+                        "TabNet merupakan model utama dalam penelitian ini."
+                    )
+
+                elif selected_model == "MLP":
+                    st.info(
+                        "MLP digunakan sebagai model alternatif "
+                        "untuk memprediksi pesanan."
+                    )
+
+                else:
+                    st.info(
+                        "TabNet dan MLP akan memprediksi pesanan "
+                        "yang sama untuk dibandingkan."
+                    )
+
+            st.write("")
             st.divider()
+
 
             if st.button(
                 "Prediksi Keterlambatan",
@@ -470,7 +569,7 @@ def render_delivery_prediction():
                         "TabNet",
                         "Bandingkan Kedua Model",
                     ]:
-                        if "tabnet_model" not in locals():
+                        if tabnet_model is None or tabnet_preprocessor is None:
                             raise RuntimeError(
                                 "Model TabNet belum berhasil dimuat."
                             )
@@ -486,7 +585,7 @@ def render_delivery_prediction():
                         "MLP",
                         "Bandingkan Kedua Model",
                     ]:
-                        if "mlp_model" not in locals():
+                        if mlp_model is None or mlp_preprocessor is None or mlp_device is None:
                             raise RuntimeError(
                                 "Model MLP belum berhasil dimuat."
                             )
@@ -504,60 +603,70 @@ def render_delivery_prediction():
 
                     result_columns = st.columns(len(results))
 
+                    
                     for column, result in zip(
                         result_columns,
                         results,
                     ):
                         with column:
-                            st.markdown(
-                                f"### {result['model']}"
-                            )
+                            with st.container(border=True):
 
-                            probability = result["probability"]
-
-                            # Klasifikasi berdasarkan threshold model.
-                            if result["prediction"] == 1:
-                                st.error("Berpotensi Terlambat")
-                            else:
-                                st.success("Berpotensi Tepat Waktu")
-
-                            # Probabilitas keterlambatan.
-                            st.metric(
-                                "Probabilitas Terlambat",
-                                f"{probability * 100:.2f}%",
-                            )
-
-                            st.progress(
-                                min(max(probability, 0.0), 1.0),
-                                text="Tingkat probabilitas keterlambatan",
-                            )
-
-                            # Kategori risiko untuk visualisasi.
-                            if probability < 0.30:
-                                risk_label = "Rendah"
-                                risk_message = (
-                                    "Probabilitas keterlambatan relatif rendah."
-                                )
-                            elif probability < 0.60:
-                                risk_label = "Sedang"
-                                risk_message = (
-                                    "Perlu memperhatikan potensi keterlambatan."
-                                )
-                            else:
-                                risk_label = "Tinggi"
-                                risk_message = (
-                                    "Potensi keterlambatan relatif tinggi."
+                                st.markdown(
+                                    f"### {result['model']}"
                                 )
 
-                            st.markdown(
-                                f"**Tingkat Risiko: {risk_label}**"
-                            )
-                            st.caption(risk_message)
+                                probability = result["probability"]
 
-                            st.caption(
-                                f"Threshold klasifikasi: "
-                                f"{result['threshold']:.2f}"
-                            )
+                                # Status prediksi
+                                if result["prediction"] == 1:
+                                    st.error("Berpotensi Terlambat")
+                                else:
+                                    st.success("Berpotensi Tepat Waktu")
+
+                                st.markdown("**Probabilitas Keterlambatan**")
+
+                                st.markdown(
+                                    f"""
+                                    <div class="oi-result-probability">
+                                        {probability * 100:.2f}%
+                                    </div>
+                                    """,
+                                    unsafe_allow_html=True,
+                                )
+
+                                st.progress(
+                                    min(max(probability, 0.0), 1.0),
+                                    text="Tingkat probabilitas keterlambatan",
+                                )
+
+                                # Kategori risiko — threshold tetap
+                                if probability < 0.30:
+                                    risk_label = "Rendah"
+                                    risk_message = (
+                                        "Probabilitas keterlambatan relatif rendah."
+                                    )
+                                elif probability < 0.60:
+                                    risk_label = "Sedang"
+                                    risk_message = (
+                                        "Perlu memperhatikan potensi keterlambatan."
+                                    )
+                                else:
+                                    risk_label = "Tinggi"
+                                    risk_message = (
+                                        "Potensi keterlambatan relatif tinggi."
+                                    )
+
+                                st.markdown(
+                                    f"**Tingkat Risiko: {risk_label}**"
+                                )
+
+                                st.caption(risk_message)
+
+                                st.caption(
+                                    f"Threshold klasifikasi: "
+                                    f"{result['threshold']:.2f}"
+                                )
+
 
 
                 except Exception as error:

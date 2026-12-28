@@ -1,4 +1,6 @@
+import pandas as pd
 
+from app.utils.reference_data import load_reference_data
 from app.utils.reference_data import load_reference_data
 
 
@@ -75,6 +77,5 @@ def test_reference_data():
 
 
 if __name__ == "__main__":
-    import pandas as pd
 
     test_reference_data()
