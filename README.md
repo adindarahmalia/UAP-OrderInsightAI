@@ -1,404 +1,599 @@
-# OrderInsight AI
+# 📦 OrderInsight AI
+
 ### Intelligent E-Commerce Delivery Delay Prediction System
 
-An AI-powered web application for predicting e-commerce delivery delays using **Multilayer Perceptron (MLP)** and **TabNet** deep learning models.
+\<p align="center">
+&#x20; An AI-powered web application for predicting e-commerce delivery delays using \<b>Multilayer Perceptron (MLP)\</b> and \<b>TabNet\</b> deep learning models.
+\</p>
+
+\<p align="center">
+&#x20; \<a href="[https://uap-orderinsightai-bjtfgydnfzhslxoxqzfdm2.streamlit.app/](https://uap-orderinsightai-bjtfgydnfzhslxoxqzfdm2.streamlit.app/)">
+&#x20;   \<img src="[https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge\&logo=streamlit\&logoColor=white)" alt="Live Demo">
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/adindarahmalia/UAP-OrderInsightAI](https://github.com/adindarahmalia/UAP-OrderInsightAI)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub">
+&#x20; \</a>
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.13+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">
+&#x20; \<img src="[https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?style=for-the-badge\&logo=pytorch\&logoColor=white)" alt="PyTorch">
+&#x20; \<img src="[https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/Streamlit-Web%20App-FF4B4B?style=for-the-badge\&logo=streamlit\&logoColor=white)" alt="Streamlit">
+\</p>
 
 ---
 
-## Table of Contents
+## 📑 Table of Contents
 
-1. [Project Overview](#project-overview)
-2. [Problem Statement](#problem-statement)
-3. [Project Objectives](#project-objectives)
-4. [Dataset Description](#dataset-description)
-5. [Data Preprocessing and Feature Engineering](#data-preprocessing-and-feature-engineering)
-6. [Model Architecture](#model-architecture)
-7. [Model Training](#model-training)
-8. [Model Performance Comparison](#model-performance-comparison)
-9. [Error Analysis](#error-analysis)
-10. [Web Application Features](#web-application-features)
-11. [Installation and Setup](#installation-and-setup)
-12. [Usage Guide](#usage-guide)
-13. [Project Structure](#project-structure)
-14. [Technologies](#technologies)
-15. [Limitations and Future Improvements](#limitations-and-future-improvements)
-16. [References](#references)
-17. [Author](#author)
+- [Project Overview](#-1-project-overview)
+- [Problem Statement](#-2-problem-statement)
+- [Project Objectives](#-3-project-objectives)
+- [Dataset Description](#-4-dataset-description)
+- [Data Preprocessing and Feature Engineering](#-5-data-preprocessing-and-feature-engineering)
+- [Model Architecture](#-6-model-architecture)
+- [Model Training](#-7-model-training)
+- [Model Performance Comparison](#-8-model-performance-comparison)
+- [Detailed Performance Analysis](#-9-detailed-performance-analysis)
+- [Web Application Features](#-10-web-application-features)
+- [Installation and Setup](#-11-installation-and-setup)
+- [Usage Guide](#-12-usage-guide)
+- [Project Structure](#-13-project-structure)
+- [Technologies Used](#-14-technologies-used)
+- [Limitations and Future Improvements](#-15-limitations-and-future-improvements)
+- [References](#-16-references)
+- [Author](#-17-author)
 
 ---
 
-## 1. Project Overview
+## 🚀 1. Project Overview
 
-**OrderInsight AI** is a machine learning application designed to predict whether an e-commerce order will arrive later than its estimated delivery date.
+**OrderInsight AI** is a machine learning application developed to predict whether an e-commerce order is likely to arrive later than its estimated delivery date.
 
-The project implements and compares two deep learning architectures:
+The project implements and compares two deep learning architectures for tabular classification:
 
-- Multilayer Perceptron (MLP)
-- TabNet
+- **Multilayer Perceptron (MLP)**
+- **TabNet**
 
-Both models are trained and evaluated using the Olist Brazilian E-Commerce Public Dataset.
+Both models are trained and evaluated using the **Olist Brazilian E-Commerce Public Dataset**, which contains historical information about Brazilian e-commerce transactions.
 
-The application provides an interactive dashboard, delivery delay prediction, and model performance comparison through a Streamlit web interface.
+The application integrates trained models into an interactive web interface built with Streamlit. Users can explore dataset statistics, compare model performance, and perform delivery delay predictions using historical product, seller, customer, and order information.
 
-**Project Information**
+### Project Information
 
-| Attribute | Description |
-|---|---|
-| Project Name | OrderInsight AI |
-| Category | Machine Learning / Deep Learning |
-| Data Type | Tabular |
-| Dataset | Olist Brazilian E-Commerce |
-| Models | MLP and TabNet |
-| Framework | PyTorch |
-| Web Application | Streamlit |
-| Main Evaluation Metric | F1-Score |
+| Attribute              | Description                      |
+| ---------------------- | -------------------------------- |
+| Project Name           | OrderInsight AI                  |
+| Project Category       | Machine Learning / Deep Learning |
+| Data Type              | Tabular                          |
+| Dataset                | Olist Brazilian E-Commerce       |
+| Classification Type    | Binary Classification            |
+| Deep Learning Models   | MLP and TabNet                   |
+| Framework              | PyTorch                          |
+| Web Framework          | Streamlit                        |
+| Main Evaluation Metric | F1-Score                         |
+| Deployment             | Streamlit Community Cloud        |
 
-## 2. Problem Statement
+### Live Application
 
-Delivery delays are an important challenge in e-commerce because they can affect customer satisfaction and the overall shopping experience.
+**Try OrderInsight AI:**
 
-Historical order data contains information about purchase time, approval duration, product characteristics, shipping costs, and seller locations.
+[Open OrderInsight AI Live Demo](https://uap-orderinsightai-bjtfgydnfzhslxoxqzfdm2.streamlit.app/)
 
-OrderInsight AI explores whether these features can help identify orders that are likely to be delivered later than their estimated delivery dates.
+---
 
-The project focuses on a binary classification problem:
+## 🎯 2. Problem Statement
 
-- **On-time (0):** Actual delivery is on or before the estimated delivery date.
-- **Late (1):** Actual delivery occurs after the estimated delivery date.
+Delivery delays are an important challenge in e-commerce. Late deliveries can negatively affect customer satisfaction, customer trust, and the overall shopping experience.
 
-## 3. Project Objectives
+Historical e-commerce transaction data contains various attributes that may help identify potential delivery delays, including:
 
-- Develop a deep learning-based delivery delay prediction system.
-- Implement MLP and TabNet architectures for tabular classification.
-- Apply preprocessing and feature engineering to historical e-commerce data.
-- Handle class imbalance during model development.
-- Compare model performance using multiple evaluation metrics.
-- Develop an interactive web application for predictions and model analysis.
+- Purchase date and time.
+- Order approval duration.
+- Number of purchased items.
+- Product prices and freight costs.
+- Product characteristics.
+- Seller and customer locations.
 
-## 4. Dataset Description
+OrderInsight AI explores how these historical features can be used by deep learning models to identify orders that may arrive later than their estimated delivery dates.
 
-### Dataset Source
+The project formulates this problem as a **binary classification task**.
+
+| Class   | Label | Description                                                      |
+| ------- | ----: | ---------------------------------------------------------------- |
+| On-time |     0 | Actual delivery occurs on or before the estimated delivery date. |
+| Late    |     1 | Actual delivery occurs after the estimated delivery date.        |
+
+The objective is to compare the ability of MLP and TabNet to identify potentially delayed orders from tabular e-commerce data.
+
+---
+
+## 🎯 3. Project Objectives
+
+The main objectives of this project are:
+
+1. Develop an AI-based system for e-commerce delivery delay prediction.
+2. Implement MLP and TabNet deep learning architectures.
+3. Process and transform historical e-commerce transaction data into an order-level modeling dataset.
+4. Apply feature engineering and preprocessing techniques for tabular data.
+5. Address the class imbalance problem during model development.
+6. Evaluate both models using multiple classification metrics.
+7. Analyze the strengths and weaknesses of each model.
+8. Build an interactive web application for prediction and model comparison.
+9. Deploy the application so it can be accessed through a public URL.
+
+---
+
+## 📊 4. Dataset Description
+
+### 4.1 Dataset Source
 
 **Olist Brazilian E-Commerce Public Dataset**
 
 Source: [Kaggle - Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-The dataset contains information about Brazilian e-commerce transactions, including orders, customers, products, sellers, and order items.
+The dataset provides information about Brazilian e-commerce transactions, including customers, sellers, orders, products, payments, reviews, and geographic information.
 
-### Dataset Composition
+The original dataset consists of nine CSV files.
 
-The original dataset contains nine CSV files:
+| Dataset              | Description                          |
+| -------------------- | ------------------------------------ |
+| Customers            | Customer information and location    |
+| Geolocation          | Geographic information               |
+| Order Items          | Products purchased within each order |
+| Payments             | Payment information                  |
+| Reviews              | Customer reviews                     |
+| Orders               | Order status and timestamps          |
+| Products             | Product attributes                   |
+| Sellers              | Seller information and location      |
+| Category Translation | Product category translations        |
 
-| Dataset | Description |
-|---|---|
-| Customers | Customer information and location |
-| Geolocation | Brazilian geographic information |
-| Order Items | Products purchased within each order |
-| Payments | Payment information |
-| Reviews | Customer reviews |
-| Orders | Order status and timestamps |
-| Products | Product attributes |
-| Sellers | Seller information and location |
-| Category Translation | Product category translations |
+### 4.2 Modeling Dataset
 
-### Modeling Dataset
+After applying data validation and target construction rules, the final modeling cohort contains **96,450 valid delivered orders**.
 
-After applying the target construction and data validity rules, the modeling cohort contains:
+| Dataset Statistics | Records |
+| ------------------ | ------: |
+| Total Valid Orders |  96,450 |
+| On-time Orders     |  88,627 |
+| Late Orders        |   7,823 |
+| On-time Rate       |  91.89% |
+| Late Rate          |   8.11% |
 
-| Attribute | Value |
-|---|---:|
-| Valid Orders | 96,450 |
-| On-time Orders | 88,627 |
-| Late Orders | 7,823 |
-| Late Rate | 8.11% |
-| On-time Rate | 91.89% |
+The dataset has an imbalanced target distribution because late deliveries represent a smaller proportion of the total observations.
 
-Only delivered orders with valid approval, actual delivery, and estimated delivery timestamps are included.
+### 4.3 Data Validity Rules
 
-Orders with missing required timestamps or an estimated delivery timestamp earlier than the approval timestamp are excluded, along with orders that do not satisfy the delivered-order criteria.
+The modeling cohort includes delivered orders that satisfy the following conditions:
 
-### Target Variable
+- The order meets the delivered-order criteria.
+- The approval timestamp is available.
+- The actual delivery timestamp is available.
+- The estimated delivery timestamp is available.
+- The estimated delivery timestamp is not earlier than the approval timestamp.
 
-The target is constructed by comparing actual delivery with estimated delivery:
+Orders with missing required timestamps or invalid timestamp relationships are excluded.
 
-- `0` = On-time
-- `1` = Late
+### 4.4 Target Variable Construction
 
-The target is not used as an input feature.
+The target variable is generated by comparing actual delivery dates with estimated delivery dates.
 
-### Prediction Scenario
+```python
+target = 1 if actual_delivery > estimated_delivery else 0
+```
 
-The intended prediction scenario is after order approval and before shipment.
+| Target | Meaning |
+| -----: | ------- |
+|      0 | On-time |
+|      1 | Late    |
 
-Payment features are excluded because their availability at the intended prediction time could not be reliably established. Post-outcome information is also excluded to prevent target leakage.
+The target variable is used only as the classification label and is not included among the input features.
 
-## 5. Data Preprocessing and Feature Engineering
+### 4.5 Prediction Scenario
 
-The preprocessing pipeline combines information from orders, order items, products, sellers, and customers.
+The intended prediction scenario is **after order approval and before shipment**.
 
-### Feature Engineering
+To maintain a realistic prediction scenario:
 
-The final modeling dataset contains 15 input features:
+- Payment features are excluded because their availability at the intended prediction time could not be reliably established.
+- Post-outcome information is excluded.
+- Features are constructed using information intended to be available before shipment.
 
-| No. | Feature | Type |
-|---:|---|---|
-| 1 | purchase_hour | Numerical |
-| 2 | purchase_dayofweek | Numerical |
-| 3 | purchase_month | Numerical |
-| 4 | purchase_day | Numerical |
-| 5 | approval_duration_hours | Numerical |
-| 6 | item_count | Numerical |
-| 7 | total_price | Numerical |
-| 8 | total_freight | Numerical |
-| 9 | unique_product_count | Numerical |
-| 10 | unique_seller_count | Numerical |
-| 11 | avg_product_weight_g | Numerical |
-| 12 | avg_product_volume_cm3 | Numerical |
-| 13 | seller_state_count | Numerical |
-| 14 | customer_state | Categorical |
-| 15 | seller_state | Categorical |
+This approach is intended to reduce target leakage and make the prediction scenario more consistent with a potential operational use case.
 
-### Aggregation
+---
+
+## ⚙️ 5. Data Preprocessing and Feature Engineering
+
+The preprocessing pipeline combines information from multiple Olist datasets and transforms transaction-level information into order-level features.
+
+### 5.1 Feature Engineering
+
+The final modeling dataset contains 15 input features, consisting of 13 numerical features and 2 categorical features.
+
+| No. | Feature                 | Data Type   |
+| --: | ----------------------- | ----------- |
+|   1 | purchase_hour           | Numerical   |
+|   2 | purchase_dayofweek      | Numerical   |
+|   3 | purchase_month          | Numerical   |
+|   4 | purchase_day            | Numerical   |
+|   5 | approval_duration_hours | Numerical   |
+|   6 | item_count              | Numerical   |
+|   7 | total_price             | Numerical   |
+|   8 | total_freight           | Numerical   |
+|   9 | unique_product_count    | Numerical   |
+|  10 | unique_seller_count     | Numerical   |
+|  11 | avg_product_weight_g    | Numerical   |
+|  12 | avg_product_volume_cm3  | Numerical   |
+|  13 | seller_state_count      | Numerical   |
+|  14 | customer_state          | Categorical |
+|  15 | seller_state            | Categorical |
+
+### 5.2 Aggregation
 
 Order item information is aggregated into order-level features, including:
 
 - Total number of items.
 - Total product price.
 - Total freight cost.
-- Number of unique products and sellers.
-- Average product weight and volume.
+- Number of unique products.
+- Number of unique sellers.
+- Average product weight.
+- Average product volume.
 - Number of unique seller states.
 
-Missing product weight values are handled consistently between training and inference.
+### 5.3 Missing Value Handling
 
-### Dataset Splitting
+Product weight and volume information may contain missing values.
 
-The dataset is divided using stratified splitting with random state 42.
+The preprocessing pipeline handles missing product attributes consistently between model training and application inference.
 
-| Split | Records | Percentage |
-|---|---:|---:|
-| Training | 67,515 | 70% |
-| Validation | 14,468 | 15% |
-| Testing | 14,467 | 15% |
-| **Total** | **96,450** | **100%** |
+Zero product weight values are treated as missing values to maintain consistency between training and prediction preprocessing.
 
-## 6. Model Architecture
+### 5.4 Dataset Splitting
 
-Two deep learning models are implemented using PyTorch.
+The modeling dataset is divided into training, validation, and testing subsets using stratified splitting.
+
+The splitting process uses:
+
+- Training: 70%
+- Validation: 15%
+- Testing: 15%
+- Random State: 42
+
+| Dataset Split |    Records | Percentage |
+| ------------- | ---------: | ---------: |
+| Training      |     67,515 |        70% |
+| Validation    |     14,468 |        15% |
+| Testing       |     14,467 |        15% |
+| **Total**     | **96,450** |   **100%** |
+
+Stratification is applied to preserve the target class distribution across the three subsets.
+
+---
+
+## 🧠 6. Model Architecture
+
+This project implements two deep learning architectures designed for tabular classification.
+
+Both models are developed using PyTorch-based tools.
 
 ### 6.1 Multilayer Perceptron (MLP)
 
-MLP is a feedforward neural network consisting of fully connected layers.
+MLP is a feedforward neural network that processes input features through multiple fully connected layers.
 
-Architecture:
+The implemented architecture consists of:
 
 ```text
-Input Layer (15 Features)
-        |
-Linear (128)
-        |
-ReLU
-        |
+Input Features
+      |
+Linear Layer (128)
+      |
+ReLU Activation
+      |
 Dropout (0.3)
-        |
-Linear (64)
-        |
-ReLU
-        |
+      |
+Linear Layer (64)
+      |
+ReLU Activation
+      |
 Dropout (0.3)
-        |
-Linear (1)
-        |
-Sigmoid
-        |
+      |
+Output Layer (1)
+      |
 Binary Classification
 ```
 
-MLP uses numerical preprocessing and categorical encoding before training.
+**MLP Configuration**
+
+| Parameter      |                         Value |
+| -------------- | ----------------------------: |
+| Hidden Layer 1 |                   128 neurons |
+| Hidden Layer 2 |                    64 neurons |
+| Activation     |                          ReLU |
+| Dropout        |                           0.3 |
+| Optimizer      |                          Adam |
+| Learning Rate  |                         0.001 |
+| Loss Function  | Weighted Binary Cross-Entropy |
+
+Numerical and categorical features are processed using the corresponding preprocessing pipeline before being passed to the model.
 
 ### 6.2 TabNet
 
-TabNet is a deep learning architecture designed for tabular data. It uses sequential attention mechanisms to select relevant features during the learning process.
+TabNet is a deep learning architecture specifically designed for tabular data.
 
-Configuration:
+It uses sequential attention mechanisms to select relevant features during the learning process.
 
-| Parameter | Value |
-|---|---:|
-| n_d | 16 |
-| n_a | 16 |
-| n_steps | 3 |
-| gamma | 1.3 |
-| lambda_sparse | 0.0001 |
-| Learning Rate | 0.001 |
-| Optimizer | Adam |
-| Mask Type | Sparsemax |
-| Batch Size | 256 |
-| Virtual Batch Size | 128 |
+**TabNet Configuration**
 
-Categorical features are handled using TabNet categorical embeddings.
+| Parameter             |     Value |
+| --------------------- | --------: |
+| n_d                   |        16 |
+| n_a                   |        16 |
+| n_steps               |         3 |
+| gamma                 |       1.3 |
+| lambda_sparse         |    0.0001 |
+| Learning Rate         |     0.001 |
+| Optimizer             |      Adam |
+| Mask Type             | Sparsemax |
+| Batch Size            |       256 |
+| Virtual Batch Size    |       128 |
+| Categorical Embedding |         1 |
 
-## 7. Model Training
+Categorical features are handled through TabNet categorical embeddings.
 
-Both models use the training and validation datasets for model development.
+### 6.3 Model Comparison
 
-| Parameter | MLP | TabNet |
-|---|---:|---:|
-| Maximum Epochs | 50 | 50 |
-| Batch Size | 256 | 256 |
-| Learning Rate | 0.001 | 0.001 |
-| Optimizer | Adam | Adam |
-| Early Stopping Patience | 10 | 10 |
-| Random State | 42 | 42 |
-| Best Epoch | 26 | 35 |
+The two architectures provide different approaches to learning patterns from tabular data.
 
-### Class Imbalance Handling
+| Aspect             | MLP                                | TabNet                            |
+| ------------------ | ---------------------------------- | --------------------------------- |
+| Architecture       | Fully connected neural network     | Attention-based tabular network   |
+| Feature Processing | Dense numerical representation     | Sequential feature selection      |
+| Main Strength      | General nonlinear feature learning | Attention-based feature selection |
+| Implementation     | PyTorch                            | PyTorch-TabNet                    |
 
-The target distribution is imbalanced, with late orders representing only 8.11% of the dataset.
+---
 
-MLP uses weighted binary cross-entropy through `pos_weight`.
+## 🔬 7. Model Training
+
+Both models are trained using the same training and validation datasets to support a consistent performance comparison.
+
+### 7.1 Training Configuration
+
+| Parameter               |   MLP | TabNet |
+| ----------------------- | ----: | -----: |
+| Maximum Epochs          |    50 |     50 |
+| Batch Size              |   256 |    256 |
+| Learning Rate           | 0.001 |  0.001 |
+| Optimizer               |  Adam |   Adam |
+| Early Stopping Patience |    10 |     10 |
+| Random State            |    42 |     42 |
+| Best Epoch              |    26 |     35 |
+
+### 7.2 Class Imbalance Handling
+
+The target distribution is imbalanced, with only 8.11% of observations belonging to the late delivery class.
+
+The MLP model uses weighted binary cross-entropy through the `pos_weight` parameter to give additional importance to the minority class.
 
 TabNet uses its configured training weights without explicit class weighting.
 
-### Threshold Optimization
+### 7.3 Threshold Optimization
 
-The classification threshold is tuned using validation data rather than the test set.
+The classification threshold is optimized using validation data.
 
-The selected threshold maximizes validation F1-score, with precision and proximity to 0.50 used as tie-breakers.
+Instead of relying exclusively on the default threshold of 0.50, the project searches multiple candidate thresholds and selects the threshold that maximizes validation F1-score.
 
-| Model | Selected Threshold |
-|---|---:|
-| MLP | 0.68 |
-| TabNet | 0.62 |
+Precision and proximity to 0.50 are used as tie-breakers.
 
-The final test metrics are calculated using these selected thresholds.
+| Model  | Selected Threshold |
+| ------ | -----------------: |
+| MLP    |               0.68 |
+| TabNet |               0.62 |
 
-## 8. Model Performance Comparison
+The test dataset is reserved for final model evaluation and is not used for threshold optimization.
 
-The following results represent the final evaluation on the test dataset after threshold optimization.
+---
 
-| Metric | MLP | TabNet |
-|---|---:|---:|
-| Accuracy | 0.8658 | 0.8185 |
-| Precision | 0.2475 | 0.2104 |
-| Recall | 0.3214 | 0.4501 |
-| F1-Score | 0.2797 | 0.2868 |
-| ROC-AUC | 0.7358 | 0.7069 |
-| Average Precision | 0.2260 | 0.1977 |
+## 📈 8. Model Performance Comparison
 
-### Performance Visualization
+The following results represent the final evaluation on the independent test dataset using the selected classification thresholds.
 
-**ROC Curve Comparison**
+### 8.1 Evaluation Metrics
 
-![ROC Curve Comparison](results/figures/roc_curve_comparison.png)
+| Metric            |        MLP |     TabNet |
+| ----------------- | ---------: | ---------: |
+| Accuracy          |     0.8658 |     0.8185 |
+| Precision         |     0.2475 |     0.2104 |
+| Recall            |     0.3214 |     0.4501 |
+| F1-Score          |     0.2797 | **0.2868** |
+| ROC-AUC           | **0.7358** |     0.7069 |
+| Average Precision | **0.2260** |     0.1977 |
 
-**Precision-Recall Curve**
+### 8.2 Performance Visualization
 
-![Precision Recall Curve](results/figures/precision_recall_curve.png)
+#### ROC Curve Comparison
 
-### Confusion Matrices
 
-**MLP**
 
-![MLP Confusion Matrix](results/figures/mlp_confusion_matrix.png)
+#### Precision-Recall Curve
+
+
+
+### 8.3 Confusion Matrices
+
+**Multilayer Perceptron (MLP)**
+
+
 
 **TabNet**
 
-![TabNet Confusion Matrix](results/figures/tabnet_confusion_matrix.png)
 
-### Model Comparison Discussion
+
+### 8.4 Performance Summary
+
+| Evaluation Focus  | Better Model |
+| ----------------- | ------------ |
+| Accuracy          | MLP          |
+| Precision         | MLP          |
+| Recall            | TabNet       |
+| F1-Score          | TabNet       |
+| ROC-AUC           | MLP          |
+| Average Precision | MLP          |
+
+**Main Observation**
 
 MLP achieves better accuracy, precision, ROC-AUC, and Average Precision.
 
 TabNet achieves better recall and F1-score.
 
-TabNet is selected as the primary model because the project prioritizes identifying potentially late orders while balancing precision and recall through F1-score.
+TabNet is selected as the primary model because the project prioritizes identifying potentially late orders while considering the balance between precision and recall through F1-score.
 
 MLP remains available as an alternative model because it performs better on several other evaluation metrics.
 
-## 9. Error Analysis
+---
 
-The confusion matrices provide additional insight into model behavior.
+## 🔍 9. Detailed Performance Analysis
 
-| Result | MLP | TabNet |
-|---|---:|---:|
-| True Negative | 12,148 | 11,313 |
-| False Positive | 1,146 | 1,981 |
-| False Negative | 796 | 645 |
-| True Positive | 377 | 528 |
+### 9.1 Confusion Matrix Analysis
 
-TabNet identifies 151 more late orders than MLP, with 151 fewer false negatives.
+The confusion matrices provide further insight into the classification behavior of both models.
 
-However, TabNet also produces 835 more false positives.
+| Prediction Result   |    MLP | TabNet |
+| ------------------- | -----: | -----: |
+| True Negative (TN)  | 12,148 | 11,313 |
+| False Positive (FP) |  1,146 |  1,981 |
+| False Negative (FN) |    796 |    645 |
+| True Positive (TP)  |    377 |    528 |
 
-This indicates that TabNet is more sensitive to potentially late orders, but its predictions also require careful interpretation.
+### 9.2 Model Behavior
+
+**MLP**
+
+- Produces fewer false positives.
+- Achieves higher precision.
+- Has higher overall accuracy.
+- Misses more actual late orders compared with TabNet.
+
+**TabNet**
+
+- Detects more actual late orders.
+- Produces higher recall.
+- Achieves a slightly higher F1-score.
+- Produces more false positive predictions.
+
+### 9.3 Key Findings
+
+Compared with MLP, TabNet:
+
+- Identifies 151 additional late orders.
+- Reduces false negatives by 151.
+- Produces 835 additional false positives.
+
+These results indicate that TabNet is more sensitive to potentially delayed orders, but its predictions also require careful interpretation.
+
+### 9.4 Model Selection
+
+TabNet is selected as the primary model based on its higher F1-score and recall.
+
+However, the results do not indicate that TabNet is superior across every evaluation metric.
 
 The relatively low precision of both models indicates that further improvements are needed before the system could be used in a production decision-making environment.
 
-## 10. Web Application Features
+---
 
-OrderInsight AI provides an interactive Streamlit application with the following sections:
+## 💻 10. Web Application Features
 
-### Dashboard
+OrderInsight AI integrates the trained models into an interactive web application using Streamlit.
 
-- Overview of the modeling dataset.
+The application provides three main functional areas.
+
+### 10.1 Dashboard
+
+The Dashboard provides an overview of the modeling dataset and model evaluation results.
+
+Main features:
+
 - Total valid orders.
-- On-time and late order statistics.
+- On-time order statistics.
+- Late order statistics.
 - Delivery status distribution.
+- Late delivery percentage.
 - Model performance summary.
 
-### Delivery Prediction
+### 10.2 Delivery Prediction
 
-- Interactive order input form.
-- Purchase and approval date/time selection.
+The Delivery Prediction page allows users to enter order information and obtain delivery delay predictions.
+
+Main features:
+
+- Purchase date and time input.
+- Order approval date and time input.
 - Customer state selection.
-- Product and seller selection.
+- Product selection.
+- Seller selection.
+- Product price and freight input.
+- Multiple order item support.
 - Automatic product attribute retrieval.
-- Support for multiple order items.
 - MLP prediction.
 - TabNet prediction.
-- Side-by-side prediction comparison.
+- Side-by-side model comparison.
 
-### Model Comparison
+### 10.3 Model Comparison
 
-- Evaluation metric comparison.
+The Model Comparison page provides detailed evaluation results for both models.
+
+Main features:
+
+- Accuracy comparison.
+- Precision comparison.
+- Recall comparison.
+- F1-score comparison.
+- ROC-AUC comparison.
+- Average Precision comparison.
 - Classification threshold information.
 - Confusion matrices.
 - ROC curve.
-- Precision-recall curve.
+- Precision-Recall curve.
 - Model performance interpretation.
 
-### About Project
+### 10.4 About Project
 
-Provides information about the project, dataset, methodology, and modeling approach.
+The About Project section provides information about the project background, dataset, methodology, and modeling approach.
 
-## 11. Installation and Setup
+---
 
-### Prerequisites
+## 🛠️ 11. Installation and Setup
 
-- Python 3.13
-- Git
-- pip
-- Windows, Linux, or macOS
+### 11.1 Prerequisites
 
-### Clone Repository
+Before running the application locally, make sure the following tools are available:
+
+- Python 3.13 or newer.
+- Git.
+- pip.
+- Windows, Linux, or macOS.
+
+For GPU-based local development, an NVIDIA GPU and a compatible CUDA environment are required.
+
+### 11.2 Clone Repository
 
 ```bash
 git clone https://github.com/adindarahmalia/UAP-OrderInsightAI.git
+
 cd UAP-OrderInsightAI
 ```
 
-### Create Virtual Environment
+### 11.3 Create Virtual Environment
 
-Windows PowerShell:
+For Windows PowerShell:
 
 ```powershell
 python -m venv .venv
+
 .venv\Scripts\Activate.ps1
 ```
 
-### Install Dependencies
+### 11.4 Install Dependencies
 
-For local development with NVIDIA GPU and CUDA 13.0:
+For local NVIDIA GPU development with the configured CUDA environment:
 
 ```powershell
 pip install -r requirements-local.txt
@@ -410,12 +605,9 @@ For CPU-only environments:
 pip install -r requirements.txt
 ```
 
-### Run Application
-
-Windows PowerShell:
+### 11.5 Run the Application
 
 ```powershell
-$env:PYTHONPATH = (Get-Location).Path
 streamlit run app/main.py
 ```
 
@@ -425,126 +617,151 @@ The application will be available at:
 http://localhost:8501
 ```
 
-## 12. Usage Guide
+The repository includes the trained models, preprocessing objects, and reference dataset required by the application.
+
+---
+
+## 📖 12. Usage Guide
+
+Follow these steps to use OrderInsight AI:
 
 1. Install the required dependencies.
 2. Run the Streamlit application.
-3. Open the Dashboard to review dataset statistics and model performance.
-4. Navigate to Delivery Prediction.
-5. Enter order purchase and approval information.
+3. Open the Dashboard to explore dataset statistics.
+4. Navigate to the Delivery Prediction page.
+5. Enter purchase and approval information.
 6. Select the customer state.
 7. Add one or more products and their corresponding sellers.
 8. Enter product prices and freight costs.
 9. Select MLP, TabNet, or both models.
-10. Run the prediction and review the results.
-11. Open Model Comparison to examine model performance.
+10. Run the prediction.
+11. Review the predicted delivery status and probabilities.
+12. Navigate to Model Comparison to examine the evaluation results.
 
-The application uses the included trained model files and reference dataset.
+**Note:** Model predictions represent estimated outcomes based on learned historical patterns. They are not guarantees of actual delivery performance.
 
-## 13. Project Structure
+---
+
+## 📁 13. Project Structure
 
 ```text
 OrderInsightAI/
-â”‚
-â”œâ”€â”€ app/
-â”‚   â”œâ”€â”€ main.py
-â”‚   â”œâ”€â”€ static/
-â”‚   â”‚   â””â”€â”€ style.css
-â”‚   â”œâ”€â”€ utils/
-â”‚   â”‚   â”œâ”€â”€ order_features.py
-â”‚   â”‚   â”œâ”€â”€ prediction.py
-â”‚   â”‚   â””â”€â”€ reference_data.py
-â”‚   â””â”€â”€ views/
-â”‚       â”œâ”€â”€ delivery_prediction.py
-â”‚       â””â”€â”€ model_comparison.py
-â”‚
-â”œâ”€â”€ data/
-â”‚   â””â”€â”€ raw/
-â”‚       â””â”€â”€ olist.zip
-â”‚
-â”œâ”€â”€ models/
-â”‚   â”œâ”€â”€ mlp/
-â”‚   â”‚   â”œâ”€â”€ best_model.pth
-â”‚   â”‚   â”œâ”€â”€ preprocessor.joblib
-â”‚   â”‚   â””â”€â”€ training_config.json
-â”‚   â””â”€â”€ tabnet/
-â”‚       â”œâ”€â”€ best_model.zip
-â”‚       â”œâ”€â”€ preprocessor.joblib
-â”‚       â””â”€â”€ training_config.json
-â”‚
-â”œâ”€â”€ results/
-â”‚   â”œâ”€â”€ figures/
-â”‚   â”œâ”€â”€ metrics/
-â”‚   â””â”€â”€ reports/
-â”‚
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ evaluation/
-â”‚   â”œâ”€â”€ models/
-â”‚   â””â”€â”€ preprocessing/
-â”‚
-â”œâ”€â”€ tests/
-â”‚
-â”œâ”€â”€ .gitignore
-â”œâ”€â”€ README.md
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ requirements-local.txt
-â”œâ”€â”€ test_mlp_gpu.py
-â””â”€â”€ test_tabnet_gpu.py
+│
+├── app/
+│   ├── main.py
+│   ├── static/
+│   │   └── style.css
+│   ├── utils/
+│   │   ├── order_features.py
+│   │   ├── prediction.py
+│   │   └── reference_data.py
+│   └── views/
+│       ├── delivery_prediction.py
+│       └── model_comparison.py
+│
+├── data/
+│   └── raw/
+│       └── olist.zip
+│
+├── models/
+│   ├── mlp/
+│   │   ├── best_model.pth
+│   │   ├── preprocessor.joblib
+│   │   └── training_config.json
+│   └── tabnet/
+│       ├── best_model.zip
+│       ├── preprocessor.joblib
+│       └── training_config.json
+│
+├── results/
+│   ├── figures/
+│   ├── metrics/
+│   └── reports/
+│
+├── src/
+│   ├── evaluation/
+│   ├── models/
+│   └── preprocessing/
+│
+├── tests/
+│
+├── .gitignore
+├── README.md
+├── requirements.txt
+├── requirements-local.txt
+├── test_mlp_gpu.py
+└── test_tabnet_gpu.py
 ```
 
-## 14. Technologies
+---
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| PyTorch | Deep learning framework |
-| PyTorch-TabNet | TabNet implementation |
-| Pandas | Data manipulation |
-| NumPy | Numerical computation |
-| Scikit-learn | Preprocessing and evaluation |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualization |
-| Streamlit | Web application |
-| Joblib | Preprocessor serialization |
-| Git & GitHub | Version control and project repository |
+## 💡 14. Technologies Used
 
-## 15. Limitations and Future Improvements
+| Technology                | Purpose                      |
+| ------------------------- | ---------------------------- |
+| Python                    | Main programming language    |
+| PyTorch                   | Deep learning framework      |
+| PyTorch-TabNet            | TabNet implementation        |
+| Pandas                    | Data manipulation            |
+| NumPy                     | Numerical computation        |
+| Scikit-learn              | Preprocessing and evaluation |
+| Matplotlib                | Data visualization           |
+| Seaborn                   | Statistical visualization    |
+| Streamlit                 | Interactive web application  |
+| Joblib                    | Preprocessor serialization   |
+| Git                       | Version control              |
+| GitHub                    | Source code repository       |
+| Streamlit Community Cloud | Application deployment       |
 
-### Current Limitations
+---
+
+## 🚧 15. Limitations and Future Improvements
+
+### 15.1 Current Limitations
+
+Several limitations should be considered when interpreting the results:
 
 - The modeling cohort contains delivered orders, so the model learns lateness among completed deliveries rather than directly validating outcomes for active orders.
 - Both models have relatively low precision.
 - TabNet produces more false positives than MLP.
 - The model uses historical data and may not fully represent future operational conditions.
-- Predictions should be interpreted as model estimates, not guaranteed delivery outcomes.
+- The model's predictions should not be interpreted as guaranteed delivery outcomes.
+- Model performance may change when applied to datasets from different periods or operational environments.
 
-### Future Improvements
+### 15.2 Future Improvements
 
-- Explore additional tabular deep learning architectures.
-- Improve minority-class prediction performance.
-- Investigate probability calibration.
-- Evaluate additional feature engineering strategies.
-- Improve model interpretability.
-- Validate performance on newer and independent datasets.
-- Monitor model performance after deployment.
+Potential future development includes:
 
-## 16. References
+1. Exploring additional tabular deep learning architectures.
+2. Improving minority-class prediction performance.
+3. Investigating probability calibration.
+4. Evaluating additional feature engineering strategies.
+5. Improving model interpretability.
+6. Validating model performance on newer and independent datasets.
+7. Monitoring model performance after deployment.
+8. Exploring additional approaches to reduce false positive predictions.
+
+---
+
+## 📚 16. References
 
 1. Olist. *Brazilian E-Commerce Public Dataset by Olist*. Kaggle.
-   https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce
+   [https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-2. Arik, S. Ã–., & Pfister, T. (2021). *TabNet: Attentive Interpretable Tabular Learning*. Proceedings of the AAAI Conference on Artificial Intelligence.
+2. Arik, S. Ö., & Pfister, T. (2021). *TabNet: Attentive Interpretable Tabular Learning*. Proceedings of the AAAI Conference on Artificial Intelligence.
 
 3. PyTorch Documentation.
-   https://pytorch.org/docs/
+   [https://pytorch.org/docs/](https://pytorch.org/docs/)
 
 4. Streamlit Documentation.
-   https://docs.streamlit.io/
+   [https://docs.streamlit.io/](https://docs.streamlit.io/)
 
 5. Scikit-learn Documentation.
-   https://scikit-learn.org/stable/
+   [https://scikit-learn.org/stable/](https://scikit-learn.org/stable/)
 
-## 17. Author
+---
+
+## 👩‍💻 17. Author
 
 **Adinda Rahmalia Jelita**
 
@@ -555,7 +772,5 @@ GitHub: [@adindarahmalia](https://github.com/adindarahmalia)
 
 ---
 
-**Project:** OrderInsight AI
-**Academic Context:** Final Practical Examination (UAP) â€” Machine Learning
-**Repository:** https://github.com/adindarahmalia/UAP-OrderInsightAI
+\<p align="center">   \<b>OrderInsight AI\</b>   \<br>   Intelligent E-Commerce Delivery Delay Prediction System   \<br>\<br>   Developed as a Final Practical Examination (UAP) project for the Machine Learning course.   \<br>\<br>   \<a href="[https://uap-orderinsightai-bjtfgydnfzhslxoxqzfdm2.streamlit.app/](https://uap-orderinsightai-bjtfgydnfzhslxoxqzfdm2.streamlit.app/)">Live Demo\</a>   \&nbsp;•\&nbsp;   \<a href="[https://github.com/adindarahmalia/UAP-OrderInsightAI](https://github.com/adindarahmalia/UAP-OrderInsightAI)">GitHub Repository\</a> \</p>
 
