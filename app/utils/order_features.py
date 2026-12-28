@@ -73,10 +73,10 @@ def build_order_item_features(items):
             errors="coerce",
         )
 
-        item_data.loc[
-            item_data[column] < 0,
-            column,
-        ] = float("nan")
+    # Samakan perlakuan berat nol dengan proses training.
+    item_data["product_weight_g"] = (
+        item_data["product_weight_g"].replace(0, float("nan"))
+    )
 
     # Agregasi mengikuti build_features.py.
     result = {
