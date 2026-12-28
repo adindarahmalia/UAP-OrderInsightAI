@@ -26,8 +26,5 @@ Thumbs.db
 *.log
 *.tmp
 
-# Raw dataset
-data/raw/*
-
 # Processed dataset
 data/processed/*
